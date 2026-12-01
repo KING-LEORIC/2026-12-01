@@ -27,7 +27,6 @@ from app.schemas.tool_inputs import (
 )
 
 """LangChain SDK 전용 도구 입력 어댑터 스키마 모듈.
-
 순수 업무 인수만 정의된 기반 스키마(app.schemas.tool_inputs)를 상속한 뒤
 InjectedToolCallId가 적용된 tool_call_id 필드를 확장해,
 모델에는 호출 ID를 노출하지 않으면서 서버 런타임에서는 안전하게 추적 ID를 주입받는 구조.
@@ -36,7 +35,6 @@ InjectedToolCallId가 적용된 tool_call_id 필드를 확장해,
 
 class RagToolInput(RagInput):
     """LangChain용 RAG 검색 도구 입력 어댑터.
-
     모델의 검색 질의 인수에 런타임 전용 호출 ID를 결합해 실행 추적을 지원하기 위함.
     """
 
@@ -46,7 +44,6 @@ class RagToolInput(RagInput):
 
 class LookupToolInput(LookupInput):
     """LangChain용 보고서 상태 조회 도구 입력 어댑터.
-
     상태 조회 업무 스키마를 유지하면서 LangChain 도구 호출 식별자를 안전하게 전달하기 위함.
     """
 
@@ -56,7 +53,6 @@ class LookupToolInput(LookupInput):
 
 class TitleToolInput(TitleSearchInput):
     """LangChain용 제목 키워드 검색 도구 입력 어댑터.
-
     제목 검색 제약(Keyword, limit)은 그대로 계승하고 호출 ID만 런타임 주입으로 분리하기 위함.
     """
 
@@ -66,7 +62,6 @@ class TitleToolInput(TitleSearchInput):
 
 class DetailToolInput(DetailInput):
     """LangChain용 보고서 상세 조회 도구 입력 어댑터.
-
     단일 보고서 조회 인수와 런타임 호출 ID의 책임을 분리해 결합도를 낮추는 구조.
     """
 
@@ -76,7 +71,6 @@ class DetailToolInput(DetailInput):
 
 class CountToolInput(CountInput):
     """LangChain용 카테고리별 건수 집계 도구 입력 어댑터.
-
     집계 필터 스키마에 LangChain 실행 추적용 호출 ID를 비침투적으로 추가하기 위함.
     """
 
@@ -85,7 +79,6 @@ class CountToolInput(CountInput):
 
 
 """전체 구조 평가 및 설계 의도 요약.
-
 1. 계층 분리 및 재사용 : 순수 도메인 스키마(tool_inputs)와 프레임워크 종속 어댑터(InjectedToolCallId)를 상속으로 분리해 LangChain 교체·업그레이드 시 도메인 검증 로직의 변경을 최소화한 구조.
 2. 보안 및 스푸핑 방지 : tool_call_id를 모델 JSON 스키마에서 완전히 은닉하고 런타임 주입만 허용해 LLM의 호출 ID 변조 및 환각 입력을 차단.
 3. 일관된 어댑터 패턴 : 5개 도구 입력 클래스 모두 동일한 방식으로 확장해 도구 실행 파이프라인 전반에서 일관된 추적·로깅 인터페이스를 보장하는 설계.
